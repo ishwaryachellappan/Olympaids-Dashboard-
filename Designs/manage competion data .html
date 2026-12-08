@@ -1,0 +1,948 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Competition Data — Olympiads 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'live': '#DC2626',
+        'on-live': '#FFFFFF',
+        'live-container': '#FEE2E2',
+        'on-live-container': '#991B1B',
+        'scheduled': '#1D4ED8',
+        'on-scheduled': '#FFFFFF',
+        'scheduled-container': '#DBEAFE',
+        'on-scheduled-container': '#1E40AF',
+        'completed': '#15803D',
+        'on-completed': '#FFFFFF',
+        'completed-container': '#DCFCE7',
+        'on-completed-container': '#166534',
+        'gold-container': '#FEF3C7',
+        'on-gold-container': '#78350F',
+        'light-primary': '#000F2E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#000F2E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAEDF2',
+        'light-on-secondary-container': '#1B1B1F',
+        'light-tertiary': '#334155',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5F7FB',
+        'light-on-tertiary-container': '#000F2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FB',
+        'light-on-background': '#1B1B1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E1E5EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FB',
+        'light-surface-container': '#EAEDF2',
+        'light-surface-container-high': '#E1E5EC',
+        'light-surface-container-highest': '#D8DCE5',
+        'light-on-surface': '#1B1B1F',
+        'light-surface-variant': '#E1E5EC',
+        'light-on-surface-variant': '#44464F',
+        'light-outline': '#75777F',
+        'light-outline-variant': '#D5D9E2',
+        'light-inverse-surface': '#000F2E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#CBD5E1',
+        'light-shadow': '#000F2E',
+        'light-scrim': '#000F2E',
+        'dark-primary': '#B2C6F8',
+        'dark-on-primary': '#000F2E',
+        'dark-primary-container': '#0D244D',
+        'dark-on-primary-container': '#D9E2FF',
+        'dark-secondary': '#BFC6DC',
+        'dark-on-secondary': '#293041',
+        'dark-secondary-container': '#42495B',
+        'dark-on-secondary-container': '#DBE2F9',
+        'dark-tertiary': '#97ABDC',
+        'dark-on-tertiary': '#011A43',
+        'dark-tertiary-container': '#1A2F59',
+        'dark-on-tertiary-container': '#D9E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1A2234',
+        'dark-surface-container-high': '#242F44',
+        'dark-surface-container-highest': '#2E3B54',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#000F2E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (Flat Navy, grouped under Overview, Competition, Matches, Content, System) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="hidden lg:flex lg:fixed lg:inset-y-0 lg:left-0 lg:w-60 bg-light-primary text-light-on-primary flex-col justify-between z-40 border-r border-light-on-primary/10">
+      <div class="flex flex-col gap-gutter-md p-gutter-md overflow-y-auto">
+        <div class="flex items-center justify-between gap-gutter-sm px-2 pt-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded bg-light-surface text-light-primary flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.8 7.6L21 8.5L16.5 12.9L17.6 19.1L12 16.2L6.4 19.1L7.5 12.9L3 8.5L9.2 7.6L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div class="flex flex-col leading-none">
+              <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight text-light-on-primary">OLYMPIADS</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest text-light-surface-container uppercase">Admin</span>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-primary hover:bg-light-surface/10">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-md" aria-label="Console sections">
+          <!-- Overview -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm uppercase tracking-wider text-light-inverse-primary">Overview</span>
+            <a href="../olympiads-admin-dashboard/OlympiadsAdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md">Dashboard</span>
+            </a>
+          </div>
+
+          <!-- Competition -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm uppercase tracking-wider text-light-inverse-primary">Competition</span>
+            <a href="../olympiads-admin-dashboard/OlympiadsAdminDashboard.html#championships" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
+              <span data-design-text-token="label-md">Championships</span>
+            </a>
+            <a href="#games-main" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-surface text-light-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports</span>
+              <span data-design-text-token="label-md">Games</span>
+            </a>
+            <a href="#teams-panel" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              <span data-design-text-token="label-md">Teams</span>
+            </a>
+            <a href="#players-panel" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-md">Players</span>
+            </a>
+          </div>
+
+          <!-- Matches -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm uppercase tracking-wider text-light-inverse-primary">Matches</span>
+            <a href="../olympiads-admin-fixtures/OlympiadsAdminFixtures.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-md">Fixtures</span>
+            </a>
+            <a href="../olympiads-admin-live-scoring/OlympiadsAdminLiveScoring.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">scoreboard</span>
+              <span data-design-text-token="label-md">Live Scoring</span>
+            </a>
+            <a href="../olympiads-admin-dashboard/OlympiadsAdminDashboard.html#results" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-md">Results</span>
+            </a>
+            <a href="../olympiads-admin-dashboard/OlympiadsAdminDashboard.html#leaderboards" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">leaderboard</span>
+              <span data-design-text-token="label-md">Leaderboards</span>
+            </a>
+          </div>
+
+          <!-- Content -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm uppercase tracking-wider text-light-inverse-primary">Content</span>
+            <a href="../olympiads-admin-dashboard/OlympiadsAdminDashboard.html#announcements" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-md">Announcements</span>
+            </a>
+          </div>
+
+          <!-- System -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 font-label text-label-sm uppercase tracking-wider text-light-inverse-primary">System</span>
+            <a href="../olympiads-admin-dashboard/OlympiadsAdminDashboard.html#audit-logs" class="flex items-center gap-3 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md">Audit Logs</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-on-primary/15 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-2.5 px-2 py-1">
+          <span class="w-8 h-8 rounded-full bg-light-surface/15 text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Administrator</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">Administrator</span>
+          </div>
+        </div>
+
+        <a href="../olympiads-homepage/OlympiadsHomepage.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-surface-container hover:bg-light-surface/10 hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-md">View public site</span>
+        </a>
+
+        <a href="../olympiads-admin-login/OlympiadsAdminLogin.html" class="flex items-center gap-2.5 px-3 py-2 rounded border border-light-on-primary/25 text-light-on-primary hover:bg-light-surface/10 font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Sign out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Console Shell -->
+    <div id="games-main" class="flex-1 lg:pl-60 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-background text-light-primary hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">
+              Admin Console
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="relative">
+                <label for="admin-championship-select" class="sr-only">Active championship</label>
+                <select id="admin-championship-select" class="appearance-none bg-light-background border border-light-outline-variant rounded pl-3 pr-8 py-1.5 font-label text-label-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary cursor-pointer">
+                  <option value="2027" selected>Olympiads 2027</option>
+                  <option value="2026">Olympiads 2026</option>
+                </select>
+                <span class="material-symbols-outlined text-title-sm text-light-on-surface-variant pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+              </div>
+
+              <span role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-completed-container text-on-completed-container font-label text-label-sm uppercase tracking-wider">
+                <span data-design-text-token="label-sm">Published</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 pl-gutter-sm border-l border-light-outline-variant">
+              <span aria-label="Administrator profile" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1280px] w-full mx-auto">
+
+        <!-- Page Title & Tab Bar -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-light-on-surface-variant">
+              <a href="../olympiads-admin-dashboard/OlympiadsAdminDashboard.html" class="font-label text-label-md hover:text-light-primary hover:underline">
+                <span data-design-text-token="label-md">Admin</span>
+              </a>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Games</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">
+              Games, Teams and Players
+            </h1>
+          </div>
+
+          <div role="tablist" aria-label="Competition data sections" class="flex items-center gap-gutter-sm border-b border-light-outline-variant">
+            <button type="button" role="tab" aria-selected="true" class="inline-flex items-center gap-2 px-4 py-2.5 border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports</span>
+              <span data-design-text-token="label-lg">Games</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              <span data-design-text-token="label-lg">Teams</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg">Players</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 1. Games Table Card -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                Configured Games
+              </h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">5 games</span>
+              </span>
+            </div>
+
+            <a href="#create-game-card" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Create Game</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-primary text-light-on-primary">
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                      <span data-design-text-token="label-sm">Game</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                      <span data-design-text-token="label-sm">Sport</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                      <span data-design-text-token="label-sm">Participation</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                      <span data-design-text-token="label-sm">Format</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                      <span data-design-text-token="label-sm">Status</span>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-right whitespace-nowrap">
+                      <span data-design-text-token="label-sm">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <!-- Row 1 -->
+                  <tr class="hover:bg-light-background transition-colors duration-state-change ease-state-change">
+                    <td class="px-4 py-3 font-title text-title-sm text-light-primary whitespace-nowrap">
+                      <span data-design-text-token="title-sm">Badminton Team Event</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      <span data-design-text-token="body-md">Badminton</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Team</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Round Robin</span>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-completed-container text-on-completed-container font-label text-label-sm uppercase tracking-wider">
+                        <span data-design-text-token="label-sm">Published</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center justify-end gap-1.5">
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Unpublish</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-error-container bg-light-surface text-light-error font-label text-label-sm hover:bg-light-error-container">
+                          <span data-design-text-token="label-sm">Deactivate</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr class="hover:bg-light-background transition-colors duration-state-change ease-state-change">
+                    <td class="px-4 py-3 font-title text-title-sm text-light-primary whitespace-nowrap">
+                      <span data-design-text-token="title-sm">Cricket T10</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      <span data-design-text-token="body-md">Cricket</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Team</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Group Stage</span>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-completed-container text-on-completed-container font-label text-label-sm uppercase tracking-wider">
+                        <span data-design-text-token="label-sm">Published</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center justify-end gap-1.5">
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Unpublish</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-error-container bg-light-surface text-light-error font-label text-label-sm hover:bg-light-error-container">
+                          <span data-design-text-token="label-sm">Deactivate</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr class="hover:bg-light-background transition-colors duration-state-change ease-state-change">
+                    <td class="px-4 py-3 font-title text-title-sm text-light-primary whitespace-nowrap">
+                      <span data-design-text-token="title-sm">Table Tennis Singles</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      <span data-design-text-token="body-md">Table Tennis</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Individual</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Knockout</span>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-completed-container text-on-completed-container font-label text-label-sm uppercase tracking-wider">
+                        <span data-design-text-token="label-sm">Published</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center justify-end gap-1.5">
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Unpublish</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-error-container bg-light-surface text-light-error font-label text-label-sm hover:bg-light-error-container">
+                          <span data-design-text-token="label-sm">Deactivate</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr class="hover:bg-light-background transition-colors duration-state-change ease-state-change">
+                    <td class="px-4 py-3 font-title text-title-sm text-light-primary whitespace-nowrap">
+                      <span data-design-text-token="title-sm">Carrom Doubles</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      <span data-design-text-token="body-md">Carrom</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Team</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Round Robin</span>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm uppercase tracking-wider">
+                        <span data-design-text-token="label-sm">Draft</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center justify-end gap-1.5">
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">
+                          <span data-design-text-token="label-sm">Publish</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-error-container bg-light-surface text-light-error font-label text-label-sm hover:bg-light-error-container">
+                          <span data-design-text-token="label-sm">Deactivate</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr class="hover:bg-light-background transition-colors duration-state-change ease-state-change">
+                    <td class="px-4 py-3 font-title text-title-sm text-light-primary whitespace-nowrap">
+                      <span data-design-text-token="title-sm">Chess Team Blitz</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      <span data-design-text-token="body-md">Chess</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Team</span>
+                    </td>
+                    <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="body-md">Round Robin</span>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-completed-container text-on-completed-container font-label text-label-sm uppercase tracking-wider">
+                        <span data-design-text-token="label-sm">Published</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center justify-end gap-1.5">
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-background">
+                          <span data-design-text-token="label-sm">Unpublish</span>
+                        </button>
+                        <button type="button" class="px-2.5 py-1 rounded border border-light-error-container bg-light-surface text-light-error font-label text-label-sm hover:bg-light-error-container">
+                          <span data-design-text-token="label-sm">Deactivate</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2, 3, 4. Form Cards Grid (Create Game left, Register Player & Add Team right) -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- 2. Open "Create Game" Form Card -->
+          <div id="create-game-card" class="xl:col-span-7 bg-light-surface border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports</span>
+                </span>
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">
+                    Create Game
+                  </h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Configure rules, events, and scoring for Olympiads 2027
+                  </p>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm uppercase tracking-wider">
+                <span data-design-text-token="label-sm">Draft</span>
+              </span>
+            </div>
+
+            <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+              <!-- Sport Dropdown + Add new sport link -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="game-sport" class="font-label text-label-md text-light-primary">
+                    <span data-design-text-token="label-md">Sport</span>
+                  </label>
+                  <a href="#add-sport" class="font-label text-label-sm text-light-primary underline hover:opacity-80">
+                    <span data-design-text-token="label-sm">+ Add new sport</span>
+                  </a>
+                </div>
+                <div class="relative">
+                  <select id="game-sport" class="w-full appearance-none bg-light-surface border border-light-outline-variant rounded pl-3.5 pr-10 py-2.5 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+                    <option selected>Badminton</option>
+                    <option>Cricket</option>
+                    <option>Table Tennis</option>
+                    <option>Football</option>
+                    <option>Carrom</option>
+                    <option>Chess</option>
+                  </select>
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+
+              <!-- Game Name -->
+              <div class="flex flex-col gap-1.5">
+                <label for="game-name" class="font-label text-label-md text-light-primary">
+                  <span data-design-text-token="label-md">Game name</span>
+                </label>
+                <input id="game-name" type="text" value="Badminton Mixed Team" placeholder="Enter game name" class="w-full bg-light-surface border border-light-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+              </div>
+
+              <!-- Description -->
+              <div class="flex flex-col gap-1.5">
+                <label for="game-description" class="font-label text-label-md text-light-primary">
+                  <span data-design-text-token="label-md">Description</span>
+                </label>
+                <textarea id="game-description" rows="2" class="w-full bg-light-surface border border-light-outline-variant rounded px-3.5 py-2 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">Best-of-3 tie featuring one Singles match and one Doubles match per fixture.</textarea>
+              </div>
+
+              <!-- Participation Mode -->
+              <div class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                  Participation mode
+                </span>
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded border-2 border-light-primary bg-light-surface text-light-primary font-label text-label-md cursor-pointer">
+                    <input type="radio" name="participation" value="team" checked class="sr-only">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">groups</span>
+                    <span data-design-text-token="label-md">Team</span>
+                  </label>
+                  <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md cursor-pointer hover:bg-light-background">
+                    <input type="radio" name="participation" value="individual" class="sr-only">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">person</span>
+                    <span data-design-text-token="label-md">Individual</span>
+                  </label>
+                  <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md cursor-pointer hover:bg-light-background">
+                    <input type="radio" name="participation" value="pairs" class="sr-only">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">group</span>
+                    <span data-design-text-token="label-md">Pairs</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Competition Format -->
+              <div class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                  Competition format
+                </span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <label class="flex items-center justify-center px-3 py-2 rounded border-2 border-light-primary bg-light-surface text-light-primary font-label text-label-sm cursor-pointer">
+                    <input type="radio" name="format" value="round-robin" checked class="sr-only">
+                    <span data-design-text-token="label-sm">Round Robin</span>
+                  </label>
+                  <label class="flex items-center justify-center px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-background">
+                    <input type="radio" name="format" value="knockout" class="sr-only">
+                    <span data-design-text-token="label-sm">Knockout</span>
+                  </label>
+                  <label class="flex items-center justify-center px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-background">
+                    <input type="radio" name="format" value="group-stage" class="sr-only">
+                    <span data-design-text-token="label-sm">Group Stage</span>
+                  </label>
+                  <label class="flex items-center justify-center px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-background">
+                    <input type="radio" name="format" value="manual" class="sr-only">
+                    <span data-design-text-token="label-sm">Manual</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Events -->
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                    Events
+                  </span>
+                  <button id="add-event-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-background">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-sm">Add event</span>
+                  </button>
+                </div>
+                <div id="events-list" class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="Singles" aria-label="Event 1 name" class="flex-1 bg-light-surface border border-light-outline-variant rounded px-3 py-2 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+                    <button type="button" aria-label="Remove Singles event" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-error hover:border-light-error-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="Doubles" aria-label="Event 2 name" class="flex-1 bg-light-surface border border-light-outline-variant rounded px-3 py-2 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+                    <button type="button" aria-label="Remove Doubles event" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-error hover:border-light-error-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Points Rules -->
+              <div class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                  Points rules
+                </span>
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <div class="flex flex-col gap-1">
+                    <label for="pts-win" class="font-body text-body-sm text-light-on-surface-variant">
+                      <span data-design-text-token="body-sm">Win points</span>
+                    </label>
+                    <input id="pts-win" type="number" value="2" class="w-full bg-light-surface border border-light-outline-variant rounded px-3 py-2 font-mono text-mono-md text-light-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="pts-draw" class="font-body text-body-sm text-light-on-surface-variant">
+                      <span data-design-text-token="body-sm">Draw points</span>
+                    </label>
+                    <input id="pts-draw" type="number" value="1" class="w-full bg-light-surface border border-light-outline-variant rounded px-3 py-2 font-mono text-mono-md text-light-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="pts-loss" class="font-body text-body-sm text-light-on-surface-variant">
+                      <span data-design-text-token="body-sm">Loss points</span>
+                    </label>
+                    <input id="pts-loss" type="number" value="0" class="w-full bg-light-surface border border-light-outline-variant rounded px-3 py-2 font-mono text-mono-md text-light-primary tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status Toggle -->
+              <div class="flex flex-col gap-1.5 pt-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                  Status
+                </span>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm p-3 rounded bg-light-background border border-light-outline-variant">
+                  <div class="inline-flex rounded bg-light-surface border border-light-outline-variant p-0.5">
+                    <button type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Draft</span>
+                    </button>
+                    <button type="button" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Published</span>
+                    </button>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Draft games are not visible on the public website
+                  </span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg hover:bg-light-background">
+                  <span data-design-text-token="label-lg">Cancel</span>
+                </button>
+                <button type="submit" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+                  <span data-design-text-token="label-lg">Save Game</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Register Player + Add Team -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- 3. Open "Register Player" Form Card -->
+            <div id="players-panel" class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5 border-b border-light-outline-variant pb-gutter-md">
+                <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                </span>
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">
+                    Register Player
+                  </h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Assign a competitor to a registered team
+                  </p>
+                </div>
+              </div>
+
+              <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+                <div class="flex flex-col gap-1.5">
+                  <label for="player-name" class="font-label text-label-md text-light-primary">
+                    <span data-design-text-token="label-md">Player name</span>
+                  </label>
+                  <input id="player-name" type="text" value="Ananya Nair" class="w-full bg-light-surface border border-light-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="player-emp-id" class="font-label text-label-md text-light-primary">
+                    <span data-design-text-token="label-md">Employee or ID number</span>
+                  </label>
+                  <input id="player-emp-id" type="text" value="EMP-2048" aria-invalid="true" aria-describedby="player-emp-id-error" class="w-full bg-light-surface border border-light-error rounded px-3.5 py-2.5 font-mono text-mono-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-error">
+                  <p id="player-emp-id-error" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error flex items-center gap-1">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">error</span>
+                    <span>Employee ID already exists</span>
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="player-team" class="font-label text-label-md text-light-primary">
+                    <span data-design-text-token="label-md">Team</span>
+                  </label>
+                  <div class="relative">
+                    <select id="player-team" class="w-full appearance-none bg-light-surface border border-light-outline-variant rounded pl-3.5 pr-10 py-2.5 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+                      <option selected>Falcons</option>
+                      <option>Titans</option>
+                      <option>Warhawks</option>
+                      <option>Vanguards</option>
+                      <option>Strikers</option>
+                      <option>Mavericks</option>
+                      <option>Spartans</option>
+                      <option>Royals</option>
+                    </select>
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between py-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Active</span>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Player active status" class="w-11 h-6 rounded-full bg-light-primary p-0.5 flex items-center justify-end transition-colors duration-state-change ease-state-change">
+                    <span class="w-5 h-5 rounded-full bg-light-surface block"></span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <button type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-background">
+                    <span data-design-text-token="label-md">Cancel</span>
+                  </button>
+                  <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:opacity-95">
+                    <span data-design-text-token="label-md">Save Player</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- 4. Small "Add Team" Form Card -->
+            <div id="teams-panel" class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5 border-b border-light-outline-variant pb-gutter-md">
+                <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group_add</span>
+                </span>
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">
+                    Add Team
+                  </h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Create a new team roster for Olympiads 2027
+                  </p>
+                </div>
+              </div>
+
+              <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+                <div class="flex flex-col gap-1.5">
+                  <label for="team-name" class="font-label text-label-md text-light-primary">
+                    <span data-design-text-token="label-md">Team name</span>
+                  </label>
+                  <input id="team-name" type="text" placeholder="e.g. Phoenix" class="w-full bg-light-surface border border-light-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="team-colour" class="font-label text-label-md text-light-primary">
+                      <span data-design-text-token="label-md">Team colour</span>
+                    </label>
+                    <div class="flex items-center gap-2 border border-light-outline-variant rounded px-2.5 py-1.5 bg-light-surface">
+                      <input id="team-colour" type="color" value="#000F2E" class="w-7 h-7 rounded border-0 p-0 bg-transparent cursor-pointer">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary uppercase">#000F2E</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                      Logo upload
+                    </span>
+                    <label class="flex items-center justify-center gap-2 px-3 py-2 rounded border border-dashed border-light-outline-variant bg-light-background text-light-primary font-label text-label-sm cursor-pointer hover:bg-light-surface-container">
+                      <input type="file" accept=".png,.svg" class="sr-only">
+                      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">upload</span>
+                      <span data-design-text-token="label-sm">Upload logo</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between py-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Active</span>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Team active status" class="w-11 h-6 rounded-full bg-light-primary p-0.5 flex items-center justify-end transition-colors duration-state-change ease-state-change">
+                    <span class="w-5 h-5 rounded-full bg-light-surface block"></span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <button type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-background">
+                    <span data-design-text-token="label-md">Cancel</span>
+                  </button>
+                  <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:opacity-95">
+                    <span data-design-text-token="label-md">Save Team</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('admin-sidebar');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      if (openBtn && sidebar) {
+        openBtn.addEventListener('click', function () {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'w-60', 'flex');
+        });
+      }
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', function () {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'w-60', 'flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

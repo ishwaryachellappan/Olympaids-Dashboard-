@@ -1,0 +1,784 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falcons vs Titans — Olympiads 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'live': '#DC2626',
+        'on-live': '#FFFFFF',
+        'live-container': '#FEE2E2',
+        'on-live-container': '#991B1B',
+        'scheduled': '#1D4ED8',
+        'on-scheduled': '#FFFFFF',
+        'scheduled-container': '#DBEAFE',
+        'on-scheduled-container': '#1E40AF',
+        'completed': '#15803D',
+        'on-completed': '#FFFFFF',
+        'completed-container': '#DCFCE7',
+        'on-completed-container': '#166534',
+        'gold-container': '#FEF3C7',
+        'on-gold-container': '#78350F',
+        'light-primary': '#000F2E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#000F2E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAEDF2',
+        'light-on-secondary-container': '#1B1B1F',
+        'light-tertiary': '#334155',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5F7FB',
+        'light-on-tertiary-container': '#000F2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FB',
+        'light-on-background': '#1B1B1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E1E5EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FB',
+        'light-surface-container': '#EAEDF2',
+        'light-surface-container-high': '#E1E5EC',
+        'light-surface-container-highest': '#D8DCE5',
+        'light-on-surface': '#1B1B1F',
+        'light-surface-variant': '#E1E5EC',
+        'light-on-surface-variant': '#44464F',
+        'light-outline': '#75777F',
+        'light-outline-variant': '#D5D9E2',
+        'light-inverse-surface': '#000F2E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#CBD5E1',
+        'light-shadow': '#000F2E',
+        'light-scrim': '#000F2E',
+        'dark-primary': '#B2C6F8',
+        'dark-on-primary': '#000F2E',
+        'dark-primary-container': '#0D244D',
+        'dark-on-primary-container': '#D9E2FF',
+        'dark-secondary': '#BFC6DC',
+        'dark-on-secondary': '#293041',
+        'dark-secondary-container': '#42495B',
+        'dark-on-secondary-container': '#DBE2F9',
+        'dark-tertiary': '#97ABDC',
+        'dark-on-tertiary': '#011A43',
+        'dark-tertiary-container': '#1A2F59',
+        'dark-on-tertiary-container': '#D9E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1A2234',
+        'dark-surface-container-high': '#242F44',
+        'dark-surface-container-highest': '#2E3B54',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#000F2E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Header (identical shell, Fixtures active) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Logo + Championship Selector -->
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../olympiads-homepage/OlympiadsHomepage.html" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+            <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.8 7.6L21 8.5L16.5 12.9L17.6 19.1L12 16.2L6.4 19.1L7.5 12.9L3 8.5L9.2 7.6L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <circle cx="12" cy="11.5" r="2.2" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tracking-tight">OLYMPIADS</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Championship</span>
+            </span>
+          </a>
+
+          <div class="hidden sm:flex items-center pl-gutter-md border-l border-light-outline-variant">
+            <label for="championship-select" class="sr-only">Select Championship</label>
+            <div class="relative">
+              <select id="championship-select" aria-label="Championship edition" class="appearance-none bg-light-surface-container-low border border-light-outline-variant rounded pl-3 pr-9 py-1.5 font-label text-label-lg text-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary cursor-pointer">
+                <option value="2027" selected>Olympiads 2027</option>
+                <option value="2026">Olympiads 2026</option>
+                <option value="2025">Olympiads 2025</option>
+              </select>
+              <span class="material-symbols-outlined text-title-md text-light-primary pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Primary Navigation -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-sm">
+          <a href="../olympiads-homepage/OlympiadsHomepage.html" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../olympiads-games/OlympiadsGames.html" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Games</span>
+          </a>
+          <a href="../olympiads-homepage/OlympiadsHomepage.html#featured-teams" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Teams</span>
+          </a>
+          <a href="#fixture-scoreboard" aria-current="page" class="px-3 py-2 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">Fixtures</span>
+          </a>
+          <a href="../olympiads-homepage/OlympiadsHomepage.html#recent-results" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Results</span>
+          </a>
+          <a href="../olympiads-homepage/OlympiadsHomepage.html#leaderboard" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Leaderboard</span>
+          </a>
+        </nav>
+
+        <!-- Right: Search Icon (no login/sign-up) -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button id="search-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search matches, teams, and sports" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-light-primary hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="search-drawer" class="hidden border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-3 flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search teams, sports, fixtures, or venues..." aria-label="Search championship" class="w-full bg-transparent border-0 focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../olympiads-homepage/OlympiadsHomepage.html" class="px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg">Home</a>
+          <a href="../olympiads-games/OlympiadsGames.html" class="px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg">Games</a>
+          <a href="../olympiads-homepage/OlympiadsHomepage.html#featured-teams" class="px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg">Teams</a>
+          <a href="#fixture-scoreboard" class="px-3 py-2 rounded bg-light-surface-container-low text-light-primary font-label text-label-lg">Fixtures</a>
+          <a href="../olympiads-homepage/OlympiadsHomepage.html#recent-results" class="px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg">Results</a>
+          <a href="../olympiads-homepage/OlympiadsHomepage.html#leaderboard" class="px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg">Leaderboard</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="fixture-scoreboard" class="flex-1">
+
+      <!-- 2. Breadcrumb & 3. Fixture Scoreboard Banner -->
+      <section class="bg-light-surface border-b border-light-outline-variant pt-gutter-lg pb-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- 2. Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs text-light-on-surface-variant">
+            <a href="../olympiads-homepage/OlympiadsHomepage.html" class="font-label text-label-md hover:text-light-primary hover:underline">
+              <span data-design-text-token="label-md">Home</span>
+            </a>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+            <a href="../olympiads-homepage/OlympiadsHomepage.html#upcoming-fixtures" class="font-label text-label-md hover:text-light-primary hover:underline">
+              <span data-design-text-token="label-md">Fixtures</span>
+            </a>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+            <a href="../olympiads-game-details/OlympiadsGameDetails.html" class="font-label text-label-md hover:text-light-primary hover:underline">
+              <span data-design-text-token="label-md">Badminton Team Event</span>
+            </a>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Falcons vs Titans</span>
+          </nav>
+
+          <!-- 3. Fixture Scoreboard Banner -->
+          <div class="rounded-md bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <!-- Top Row: Live badge + Round label + Share/Copy buttons -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <!-- COMPONENT: badge-live -->
+                <span data-component-id="badge-live" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-live-container text-on-live-container font-label text-label-sm uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-live animate-pulse" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">LIVE</span>
+                </span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-surface-container">
+                  Round 2 · Badminton Team Event
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface/10 border border-light-on-primary/20 text-light-on-primary hover:bg-light-surface/20 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-md">Share</span>
+                </button>
+                <button id="copy-link-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface/10 border border-light-on-primary/20 text-light-on-primary hover:bg-light-surface/20 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">link</span>
+                  <span id="copy-link-label" data-design-text-token="label-md">Copy link</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Center Scoreboard: Falcons vs Score vs Titans -->
+            <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-gutter-lg py-gutter-md border-y border-light-on-primary/15">
+              <!-- Left: Falcons -->
+              <div class="flex items-center justify-center md:justify-start gap-gutter-md">
+                <span class="w-16 h-16 rounded-md bg-light-surface text-light-primary flex items-center justify-center shadow-sm shrink-0">
+                  <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 17L10 5L14 11L20 7L16 18H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary">Falcons</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">Home Squad</span>
+                </div>
+              </div>
+
+              <!-- Center: Large Overall Score -->
+              <div class="flex flex-col items-center text-center gap-gutter-xs">
+                <span data-design-text-token="display-lg" class="font-mono text-display-lg-mobile md:text-display-lg text-light-on-primary tabular-nums">1 : 0</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-surface-container">Doubles underway</span>
+              </div>
+
+              <!-- Right: Titans -->
+              <div class="flex items-center justify-center md:justify-end gap-gutter-md">
+                <div class="flex flex-col md:items-end order-2 md:order-1">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary">Titans</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">Away Squad</span>
+                </div>
+                <span class="w-16 h-16 rounded-md bg-light-surface text-light-primary flex items-center justify-center shadow-sm shrink-0 order-1 md:order-2">
+                  <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3L19 7V13C19 17.5 15.5 20.5 12 21.5C8.5 20.5 5 17.5 5 13V7L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Info items + Last updated -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md text-light-surface-container">
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">17 Mar 2027</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">2:00 PM</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Indoor Arena · Court 1</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container tabular-nums">
+                Last updated 20 seconds ago
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Matches in This Fixture -->
+      <section class="py-gutter-xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Matches in This Fixture</h2>
+
+            <!-- Match 1: Singles (Completed, green badge) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+                  </span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Match 1 · Singles</h3>
+                </div>
+                <!-- COMPONENT: badge-completed -->
+                <span data-component-id="badge-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-completed-container text-on-completed-container font-label text-label-sm uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Completed</span>
+                </span>
+              </header>
+
+              <!-- Players Matchup: Larger player names + team colour labels -->
+              <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-gutter-md py-gutter-sm px-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Aditi Rao</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-wider">Falcons</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider text-center">vs</span>
+                <div class="flex flex-wrap items-center md:justify-end gap-gutter-sm">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface md:order-2">Neha Sharma</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-scheduled text-on-scheduled font-label text-label-sm uppercase tracking-wider md:order-1">Titans</span>
+                </div>
+              </div>
+
+              <!-- Game Scores Grid (larger boxes, bold tabular font, winning side highlighted) -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <!-- Game 1: Falcons 21 - 15 Titans -->
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Game 1</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-completed-container uppercase">Falcons</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-completed-container text-on-completed-container">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold tabular-nums">21</span>
+                    </div>
+                    <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface-variant">–</span>
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold text-light-on-surface-variant tabular-nums">15</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Game 2: Falcons 18 - 21 Titans -->
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Game 2</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-completed-container uppercase">Titans</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold text-light-on-surface-variant tabular-nums">18</span>
+                    </div>
+                    <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface-variant">–</span>
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-completed-container text-on-completed-container">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold tabular-nums">21</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Game 3: Falcons 21 - 17 Titans -->
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Game 3</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-completed-container uppercase">Falcons</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-completed-container text-on-completed-container">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold tabular-nums">21</span>
+                    </div>
+                    <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface-variant">–</span>
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold text-light-on-surface-variant tabular-nums">17</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                  Games won: <strong class="text-light-primary">Falcons 2</strong>, Titans 1
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-completed">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg">Winner: Falcons</span>
+                </span>
+              </footer>
+            </article>
+
+            <!-- Match 2: Doubles (Live, red badge) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-10 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+                  </span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Match 2 · Doubles</h3>
+                </div>
+                <!-- COMPONENT: badge-live -->
+                <span data-component-id="badge-live" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-live-container text-on-live-container font-label text-label-sm uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-live animate-pulse" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">LIVE</span>
+                </span>
+              </header>
+
+              <!-- Players Matchup: Falcons stacked on left, Titans stacked on right -->
+              <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-gutter-md py-gutter-md px-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+                <!-- Left: Falcons pair stacked -->
+                <div class="flex flex-col items-start gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-wider">Falcons</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Rohan Mehta</span>
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Rahul Bose</span>
+                  </div>
+                </div>
+
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider text-center">vs</span>
+
+                <!-- Right: Titans pair stacked -->
+                <div class="flex flex-col items-start md:items-end gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-scheduled text-on-scheduled font-label text-label-sm uppercase tracking-wider">Titans</span>
+                  <div class="flex flex-col md:items-end">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Arjun Das</span>
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Priya Nair</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Game Scores Grid (larger boxes, bold tabular font) -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div class="rounded-md bg-light-surface-container-low border-2 border-light-primary p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase">Game 1</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-live-container uppercase">Current game</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold text-light-primary tabular-nums">14</span>
+                    <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-surface-variant">–</span>
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md font-bold text-light-primary tabular-nums">12</span>
+                  </div>
+                </div>
+
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Game 2</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Not started</span>
+                </div>
+
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Game 3</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Not started</span>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                  Games won: Falcons 0, Titans 0
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Best of 3 games to 21 points
+                </span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- 5. Fixture Summary and Details (two columns; stacks on mobile) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Result Summary</h2>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">
+                  Falcons lead 1 to 0 after the singles match.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Points Awarded</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Points are awarded when both matches are completed. A fixture victory awards 2 championship points; tied 1–1 fixtures are decided by total games won.
+                </p>
+              </article>
+            </div>
+
+            <!-- Right Column (5 cols, plain white cards) -->
+            <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <!-- Fixture Details -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Fixture Details</h2>
+                <dl class="divide-y divide-light-outline-variant">
+                  <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Championship</dt>
+                    <dd data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Olympiads 2027</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Game</dt>
+                    <dd data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Badminton Team Event</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Round</dt>
+                    <dd data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Round 2</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Date</dt>
+                    <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">17 Mar 2027</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Time</dt>
+                    <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2:00 PM</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Venue</dt>
+                    <dd data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Indoor Arena · Court 1</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Status</dt>
+                    <dd>
+                      <span data-component-id="badge-live" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-live-container text-on-live-container font-label text-label-sm uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-live animate-pulse" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm">LIVE</span>
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+
+              <!-- Head to Head (plain white card) -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Head to Head</h2>
+                <ul class="divide-y divide-light-outline-variant">
+                  <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Titans def. Falcons</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Olympiads 2026 · Final</p>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">2 : 1</span>
+                  </li>
+                  <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Falcons def. Titans</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Olympiads 2026 · Round 4</p>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">2 : 0</span>
+                  </li>
+                </ul>
+              </article>
+            </aside>
+          </div>
+
+          <!-- 6. More Fixtures in This Round -->
+          <div class="flex flex-col gap-gutter-md pt-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">More Fixtures in This Round</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <!-- Round 2 Fixture 1 -->
+              <a href="#fixture-warhawks-vanguards" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full group bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg shadow-sm hover:shadow-md hover:border-light-primary transition-all duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Round 2</span>
+                  <span data-component-id="badge-scheduled" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-scheduled-container text-on-scheduled-container font-label text-label-sm uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Scheduled</span>
+                  </span>
+                </header>
+                <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Warhawks vs Vanguards</p>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">18 Mar · 11:00 AM</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Court 2</span>
+                </footer>
+              </a>
+
+              <!-- Round 2 Fixture 2 -->
+              <a href="#fixture-strikers-mavericks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full group bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg shadow-sm hover:shadow-md hover:border-light-primary transition-all duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Round 2</span>
+                  <span data-component-id="badge-scheduled" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-scheduled-container text-on-scheduled-container font-label text-label-sm uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Scheduled</span>
+                  </span>
+                </header>
+                <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Strikers vs Mavericks</p>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">18 Mar · 2:30 PM</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Court 1</span>
+                </footer>
+              </a>
+
+              <!-- Round 2 Fixture 3 -->
+              <a href="#fixture-spartans-royals" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full group bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg shadow-sm hover:shadow-md hover:border-light-primary transition-all duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Round 2</span>
+                  <span data-component-id="badge-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-completed-container text-on-completed-container font-label text-label-sm uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Completed</span>
+                  </span>
+                </header>
+                <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Titans 2 : 0 Spartans</p>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">16 Mar 2027</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Court 1</span>
+                </footer>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Footer (identical to homepage & Game Details) -->
+    <footer class="bg-light-primary text-light-on-primary pt-14 pb-10">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <!-- Column 1: About -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-light-surface text-light-primary flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L14.8 7.6L21 8.5L16.5 12.9L17.6 19.1L12 16.2L6.4 19.1L7.5 12.9L3 8.5L9.2 7.6L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary">OLYMPIADS</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container text-pretty">
+              The official public portal for Olympiads 2027—bringing together six disciplines, eight competing squads, and 160 athletes.
+            </p>
+          </div>
+
+          <!-- Column 2: Championship Info -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Championship Information</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container">Edition: Olympiads 2027</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container">Dates: 12 Mar – 24 Mar 2027</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container">Host Complex: National Sports Park</p>
+          </div>
+
+          <!-- Column 3: Quick Links -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Quick Links</h3>
+            <nav aria-label="Footer navigation" class="flex flex-col gap-gutter-xs">
+              <a href="../olympiads-homepage/OlympiadsHomepage.html" class="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Home</a>
+              <a href="../olympiads-games/OlympiadsGames.html" class="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Games</a>
+              <a href="../olympiads-homepage/OlympiadsHomepage.html#featured-teams" class="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Teams</a>
+              <a href="#fixture-scoreboard" class="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Fixtures</a>
+              <a href="../olympiads-homepage/OlympiadsHomepage.html#recent-results" class="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Results</a>
+              <a href="../olympiads-homepage/OlympiadsHomepage.html#leaderboard" class="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Leaderboard</a>
+            </nav>
+          </div>
+
+          <!-- Column 4: Contact Info -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary">Contact Info</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container">Championship Desk: info@olympiads-games.org</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container">Media &amp; Press: press@olympiads-games.org</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container">Venue Hotline: +1 (555) 204-2027</p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-on-primary/15 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">
+            © 2027 Olympiads Championship Committee. Public read-only broadcast portal.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">
+            All match schedules and standings are official.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchBtn = document.getElementById('search-toggle-btn');
+      const searchDrawer = document.getElementById('search-drawer');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const copyBtn = document.getElementById('copy-link-btn');
+      const copyLabel = document.getElementById('copy-link-label');
+
+      if (searchBtn && searchDrawer) {
+        searchBtn.addEventListener('click', function () {
+          const isHidden = searchDrawer.classList.contains('hidden');
+          searchDrawer.classList.toggle('hidden');
+          searchBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).catch(function () {});
+          }
+          copyLabel.textContent = 'Copied!';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copy link';
+          }, 2000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

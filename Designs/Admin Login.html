@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Login — Olympiads 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'live': '#DC2626',
+        'on-live': '#FFFFFF',
+        'live-container': '#FEE2E2',
+        'on-live-container': '#991B1B',
+        'scheduled': '#1D4ED8',
+        'on-scheduled': '#FFFFFF',
+        'scheduled-container': '#DBEAFE',
+        'on-scheduled-container': '#1E40AF',
+        'completed': '#15803D',
+        'on-completed': '#FFFFFF',
+        'completed-container': '#DCFCE7',
+        'on-completed-container': '#166534',
+        'gold-container': '#FEF3C7',
+        'on-gold-container': '#78350F',
+        'light-primary': '#000F2E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#000F2E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAEDF2',
+        'light-on-secondary-container': '#1B1B1F',
+        'light-tertiary': '#334155',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5F7FB',
+        'light-on-tertiary-container': '#000F2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FB',
+        'light-on-background': '#1B1B1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E1E5EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FB',
+        'light-surface-container': '#EAEDF2',
+        'light-surface-container-high': '#E1E5EC',
+        'light-surface-container-highest': '#D8DCE5',
+        'light-on-surface': '#1B1B1F',
+        'light-surface-variant': '#E1E5EC',
+        'light-on-surface-variant': '#44464F',
+        'light-outline': '#75777F',
+        'light-outline-variant': '#D5D9E2',
+        'light-inverse-surface': '#000F2E',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#CBD5E1',
+        'light-shadow': '#000F2E',
+        'light-scrim': '#000F2E',
+        'dark-primary': '#B2C6F8',
+        'dark-on-primary': '#000F2E',
+        'dark-primary-container': '#0D244D',
+        'dark-on-primary-container': '#D9E2FF',
+        'dark-secondary': '#BFC6DC',
+        'dark-on-secondary': '#293041',
+        'dark-secondary-container': '#42495B',
+        'dark-on-secondary-container': '#DBE2F9',
+        'dark-tertiary': '#97ABDC',
+        'dark-on-tertiary': '#011A43',
+        'dark-tertiary-container': '#1A2F59',
+        'dark-on-tertiary-container': '#D9E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070B14',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#1A2234',
+        'dark-surface-container-high': '#242F44',
+        'dark-surface-container-highest': '#2E3B54',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#000F2E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Half: Navy Panel (slim top banner on mobile, full-height panel on desktop) -->
+    <aside class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-lg lg:p-12 xl:p-16 flex flex-col justify-between gap-gutter-lg">
+      <!-- Top: Olympiads Logo -->
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 lg:w-10 lg:h-10 rounded bg-light-surface text-light-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 lg:w-6 lg:h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L14.8 7.6L21 8.5L16.5 12.9L17.6 19.1L12 16.2L6.4 19.1L7.5 12.9L3 8.5L9.2 7.6L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-tight text-light-on-primary">OLYMPIADS</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest text-light-surface-container uppercase">CHAMPIONSHIP</span>
+        </div>
+      </div>
+
+      <!-- Middle: Heading & Short Description -->
+      <div class="flex flex-col gap-gutter-sm lg:gap-gutter-md max-w-md">
+        <h1 data-design-text-token="display-md" class="font-display text-display-md text-light-on-primary text-balance">
+          Administrator Portal
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-surface-container text-pretty">
+          Manage championships, games, teams, fixtures and scores.
+        </p>
+      </div>
+
+      <!-- Bottom: Authorised Administrators Note -->
+      <div class="pt-gutter-sm lg:pt-gutter-lg border-t border-light-on-primary/20 flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-light-surface-container" aria-hidden="true">shield_lock</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">
+          Authorised administrators only
+        </span>
+      </div>
+    </aside>
+
+    <!-- Right Half: Centred Login Card on Solid #F5F7FB Background -->
+    <main class="bg-light-background flex items-center justify-center px-gutter-lg py-gutter-xl lg:p-12">
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+            Sign in
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Enter your administrator credentials
+          </p>
+        </div>
+
+        <!-- Sample Error Message Area -->
+        <div id="login-error" role="alert" class="rounded bg-live-container border border-live/30 text-on-live-container px-3.5 py-2.5 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+          <span id="login-error-text" data-design-text-token="label-md" class="font-label text-label-md">
+            Invalid username or password
+          </span>
+        </div>
+
+        <form id="admin-login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Username Field -->
+          <div class="flex flex-col gap-1.5">
+            <label for="admin-username" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">
+              Username
+            </label>
+            <input id="admin-username" name="username" type="text" autocomplete="username" value="admin" placeholder="Enter username" class="w-full bg-light-background border border-light-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+          </div>
+
+          <!-- Password Field with Show/Hide Toggle -->
+          <div class="flex flex-col gap-1.5">
+            <label for="admin-password" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">
+              Password
+            </label>
+            <div class="relative">
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" value="••••••••••••" placeholder="Enter password" class="w-full bg-light-background border border-light-outline-variant rounded pl-3.5 pr-11 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+              <button id="toggle-password-btn" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Sign In Button (Full Width) -->
+          <div class="pt-gutter-xs">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-opacity duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Sign in</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Back to Public Website Link -->
+        <div class="pt-gutter-sm border-t border-light-outline-variant text-center">
+          <a href="../olympiads-homepage/OlympiadsHomepage.html" class="inline-flex items-center justify-center gap-1.5 font-label text-label-md text-light-primary hover:underline">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to public website</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const passwordInput = document.getElementById('admin-password');
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const form = document.getElementById('admin-login-form');
+      const errorBox = document.getElementById('login-error');
+      const errorText = document.getElementById('login-error-text');
+      const usernameInput = document.getElementById('admin-username');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          toggleBtn.setAttribute('aria-pressed', String(isPassword));
+        });
+      }
+
+      if (form && errorBox && errorText) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const u = usernameInput ? usernameInput.value.trim() : '';
+          const p = passwordInput ? passwordInput.value : '';
+          if (!u || !p) {
+            errorText.textContent = 'Enter both username and password';
+          } else {
+            errorText.textContent = 'Invalid username or password';
+          }
+          errorBox.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
