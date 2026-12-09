@@ -1,69 +1,189 @@
-import Image from "next/image";
+import Link from "next/link";
+import AutoRefresh from "@/components/AutoRefresh";
+import FixtureCard from "@/components/FixtureCard";
+import {
+  getChampionship, getStats, getFixtures, getLeaderboard,
+  getSports, getAnnouncements,
+} from "@/lib/queries";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+const icons: Record<string, string> = {
+  Badminton: "🏸", Cricket: "🏏", "Table Tennis": "🏓",
+  Football: "⚽", Carrom: "🎯", Chess: "♟️",
+};
+
+function Section({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <section className="mt-12">
+      <div className="mb-4 flex items-end justify-between">
+        <h2 className="text-xl font-semibold">{title}</h2>
+        {href && <Link href={href} className="text-sm font-medium text-blue-600">View all →</Link>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Empty({ text }: { text: string }) {
+  return (
+    <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-[#64748B]">
+      {text}
     </div>
+  );
+}
+
+export default async function Home() {
+  const c = await getChampionship();
+  if (!c) {
+    return <main className="mx-auto max-w-7xl p-10"><Empty text="No published championship yet." /></main>;
+  }
+
+  const [stats, live, upcoming, completed, board, sports, notices] = await Promise.all([
+    getStats(c.id),
+    getFixtures(c.id, "Live", "ASC", 3),
+    getFixtures(c.id, "Scheduled", "ASC", 4),
+    getFixtures(c.id, "Completed", "DESC", 4),
+    getLeaderboard(c.id, 5),
+    getSports(c.id),
+    getAnnouncements(c.id),
+  ]);
+
+  return (
+    <main>
+      <AutoRefresh seconds={15} />
+
+      {/* Hero */}
+      <section className="bg-[#0B1530] text-white">
+        <div className="mx-auto max-w-7xl px-6 py-20">
+          <h1 className="text-5xl font-bold tracking-tight">{c.name}</h1>
+          <p className="mt-3 text-lg text-slate-300">Compete. Celebrate. Win.</p>
+          <Link href="/games" className="mt-8 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-[#0B1530]">
+            Explore Games
+          </Link>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-6">
+        {/* Stats */}
+        <div className="-mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {[
+            ["Sports", stats.sports], ["Games", stats.games],
+            ["Teams", stats.teams], ["Participants", stats.participants],
+          ].map(([label, value]) => (
+            <div key={label as string} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+              <p className="text-3xl font-bold tabular-nums">{value}</p>
+              <p className="text-sm text-[#64748B]">{label}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Live */}
+        <Section title="Live Now">
+          {live.length ? (
+            <div className="grid gap-4 md:grid-cols-3">
+              {live.map((f) => <FixtureCard key={f.id} f={f} status="Live" />)}
+            </div>
+          ) : <Empty text="No matches are live right now." />}
+        </Section>
+
+        {/* Upcoming */}
+        <Section title="Upcoming Fixtures" href="/fixtures">
+          {upcoming.length ? (
+            <div className="grid gap-4 md:grid-cols-2">
+              {upcoming.map((f) => <FixtureCard key={f.id} f={f} status="Scheduled" />)}
+            </div>
+          ) : <Empty text="No upcoming fixtures." />}
+        </Section>
+
+        {/* Completed */}
+        <Section title="Recently Completed" href="/results">
+          {completed.length ? (
+            <div className="grid gap-4 md:grid-cols-2">
+              {completed.map((f) => <FixtureCard key={f.id} f={f} status="Completed" />)}
+            </div>
+          ) : <Empty text="No completed fixtures yet." />}
+        </Section>
+
+        {/* Leaderboard */}
+        <Section title="Overall Leaderboard" href="/leaderboard">
+          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <table className="w-full text-sm tabular-nums">
+              <thead className="bg-[#0B1530] text-left text-white">
+                <tr>
+                  <th className="px-4 py-3">Rank</th><th className="px-4 py-3">Team</th>
+                  <th className="px-4 py-3">Played</th><th className="px-4 py-3">Wins</th>
+                  <th className="px-4 py-3">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                {board.map((t, i) => (
+                  <tr key={t.id} className={`border-t border-gray-100 ${i === 0 ? "bg-amber-50 font-semibold" : ""}`}>
+                    <td className="px-4 py-3">{i + 1}</td>
+                    <td className="px-4 py-3">
+                      <span className="mr-2 inline-block h-3 w-3 rounded-full align-middle" style={{ background: t.color }} />
+                      {t.name}
+                    </td>
+                    <td className="px-4 py-3">{t.played}</td>
+                    <td className="px-4 py-3">{t.wins}</td>
+                    <td className="px-4 py-3">{t.points}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+
+        {/* Sports */}
+        <Section title="Explore Sports" href="/games">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {sports.map((s) => (
+              <Link key={s.name} href="/games" className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div className="flex h-28 items-center justify-center bg-[#0B1530] text-5xl">
+                  {icons[s.name] ?? "🏅"}
+                </div>
+                <div className="p-4">
+                  <p className="font-semibold">{s.name}</p>
+                  <p className="text-sm text-[#64748B]">{s.games} {s.games === 1 ? "game" : "games"}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Section>
+
+        {/* Featured teams */}
+        <Section title="Featured Teams" href="/teams">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {board.slice(0, 4).map((t) => (
+              <div key={t.id} className="rounded-xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+                <span
+                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl text-xl font-bold text-white"
+                  style={{ background: t.color }}
+                >
+                  {t.name[0]}
+                </span>
+                <p className="mt-3 font-semibold">{t.name}</p>
+                <p className="text-sm tabular-nums text-[#64748B]">{t.wins} wins · {t.points} pts</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* Announcements */}
+        <Section title="Announcements">
+          {notices.length ? (
+            <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white shadow-sm">
+              {notices.map((n) => (
+                <div key={n.id} className="p-4">
+                  <p className="text-xs text-[#64748B]">{n.date_label}</p>
+                  <p className="font-semibold">{n.title}</p>
+                  <p className="text-sm text-[#64748B]">{n.body}</p>
+                </div>
+              ))}
+            </div>
+          ) : <Empty text="No announcements." />}
+        </Section>
+      </div>
+    </main>
   );
 }
