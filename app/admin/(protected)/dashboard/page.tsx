@@ -26,8 +26,11 @@ export default async function Dashboard() {
   if (!c) {
     return (
       <main className="p-8">
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-        <p className="mt-2 text-[#64748B]">No championship exists yet. Create one to get started.</p>
+<div className="flex items-center gap-4">
+  <img src="/fioneer-logo.png" alt="SAP Fioneer" className="hidden h-8 w-auto sm:block" />
+  <h1 className="border-gray-200 text-2xl font-bold sm:border-l sm:pl-4">Dashboard</h1>
+</div>
+  <p className="mt-2 text-[#64748B]">No championship exists yet. Create one to get started.</p>
       </main>
     );
   }

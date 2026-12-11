@@ -15,10 +15,12 @@ export default async function LoginPage() {
   return (
     <div className="grid min-h-screen md:grid-cols-2">
       <div className="flex flex-col justify-between bg-[#0B1530] p-10 text-white">
-        <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#0B1530]">★</span>
-          <span className="text-lg font-bold">OLYMPIADS</span>
-        </div>
+        <div>
+  <span className="inline-block rounded-lg bg-white px-3 py-2">
+    <img src="/fioneer-logo.png" alt="SAP Fioneer" className="h-8 w-auto" />
+  </span>
+  <p className="mt-3 text-lg font-bold">OLYMPIADS</p>
+</div>
         <div>
           <h1 className="text-4xl font-bold">Administrator Portal</h1>
           <p className="mt-3 text-slate-300">Manage championships, games, teams, fixtures and scores.</p>

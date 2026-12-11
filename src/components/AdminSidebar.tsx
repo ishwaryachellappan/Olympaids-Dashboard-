@@ -15,13 +15,13 @@ export default function AdminSidebar({ username }: { username: string }) {
   const path = usePathname();
   return (
     <aside className="flex w-60 shrink-0 flex-col bg-[#0B1530] text-white">
-      <div className="flex items-center gap-2 p-5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#0B1530]">★</span>
-        <div>
-          <p className="font-bold leading-none">OLYMPIADS</p>
-          <p className="text-xs text-slate-400">Admin</p>
-        </div>
-      </div>
+      <div className="p-5">
+  <span className="inline-block rounded-lg bg-white px-3 py-2">
+    <img src="/fioneer-logo.png" alt="SAP Fioneer" className="h-7 w-auto" />
+  </span>
+  <p className="mt-3 font-bold leading-none">OLYMPIADS</p>
+  <p className="mt-1 text-xs text-slate-400">Admin</p>
+</div>
 
       <nav className="flex-1 overflow-y-auto px-3 pb-4">
         {groups.map(([title, items]) => (
