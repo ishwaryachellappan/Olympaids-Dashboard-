@@ -1,17 +1,13 @@
 import Link from "next/link";
 import AutoRefresh from "@/components/AutoRefresh";
 import FixtureCard from "@/components/FixtureCard";
+import { sportIcons } from "@/lib/icons";
 import {
   getChampionship, getStats, getFixtures, getLeaderboard,
   getSports, getAnnouncements,
 } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
-
-const icons: Record<string, string> = {
-  Badminton: "🏸", Cricket: "🏏", "Table Tennis": "🏓",
-  Football: "⚽", Carrom: "🎯", Chess: "♟️",
-};
 
 function Section({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
   return (
@@ -54,11 +50,21 @@ export default async function Home() {
       <AutoRefresh seconds={15} />
 
       {/* Hero */}
-      <section className="bg-[#0B1530] text-white">
-        <div className="mx-auto max-w-7xl px-6 py-20">
+      <section className="relative overflow-hidden bg-[#0B1530] text-white">
+        <img
+          src="/hero.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[#0B1530]/75" />
+        <div className="relative mx-auto max-w-7xl px-6 py-28">
+          
           <h1 className="text-5xl font-bold tracking-tight">{c.name}</h1>
           <p className="mt-3 text-lg text-slate-300">Compete. Celebrate. Win.</p>
-          <Link href="/games" className="mt-8 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-[#0B1530]">
+          <Link
+            href="/games"
+            className="mt-8 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-[#0B1530] hover:scale-105 hover:bg-slate-100"
+          >
             Explore Games
           </Link>
         </div>
@@ -66,7 +72,7 @@ export default async function Home() {
 
       <div className="mx-auto max-w-7xl px-6">
         {/* Stats */}
-        <div className="-mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="relative z-10 -mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
             ["Sports", stats.sports], ["Games", stats.games],
             ["Teams", stats.teams], ["Participants", stats.participants],
@@ -118,7 +124,7 @@ export default async function Home() {
               </thead>
               <tbody>
                 {board.map((t, i) => (
-                  <tr key={t.id} className={`border-t border-gray-100 ${i === 0 ? "bg-amber-50 font-semibold" : ""}`}>
+                  <tr key={t.id} className={`border-t border-gray-100 ${i === 0 && t.played > 0 ? "bg-amber-50 font-semibold" : ""}`}>
                     <td className="px-4 py-3">{i + 1}</td>
                     <td className="px-4 py-3">
                       <span className="mr-2 inline-block h-3 w-3 rounded-full align-middle" style={{ background: t.color }} />
@@ -136,19 +142,21 @@ export default async function Home() {
 
         {/* Sports */}
         <Section title="Explore Sports" href="/games">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-            {sports.map((s) => (
-              <Link key={s.name} href="/games" className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-                <div className="flex h-28 items-center justify-center bg-[#0B1530] text-5xl">
-                  {icons[s.name] ?? "🏅"}
-                </div>
-                <div className="p-4">
-                  <p className="font-semibold">{s.name}</p>
-                  <p className="text-sm text-[#64748B]">{s.games} {s.games === 1 ? "game" : "games"}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {sports.length ? (
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+              {sports.map((s) => (
+                <Link key={s.name} href="/games" className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                  <div className="flex h-28 items-center justify-center bg-[#0B1530] text-5xl">
+                    {sportIcons[s.name] ?? "🏅"}
+                  </div>
+                  <div className="p-4">
+                    <p className="font-semibold">{s.name}</p>
+                    <p className="text-sm text-[#64748B]">{s.games} {s.games === 1 ? "game" : "games"}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : <Empty text="No sports published yet." />}
         </Section>
 
         {/* Featured teams */}
@@ -170,7 +178,7 @@ export default async function Home() {
         </Section>
 
         {/* Announcements */}
-        <Section title="Announcements">
+        <Section title="Announcements" href="/announcements">
           {notices.length ? (
             <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white shadow-sm">
               {notices.map((n) => (

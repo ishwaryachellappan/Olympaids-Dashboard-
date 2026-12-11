@@ -83,9 +83,11 @@ export async function getSports(cid: string) {
   return rows<{ name: string; games: number }>(sql`
     SELECT s.name, COUNT(g.id)::int AS games
     FROM sports s
-    LEFT JOIN games g ON g.sport_id = s.id AND g.status = 'Published' AND g.championship_id = ${cid}
+    JOIN games g ON g.sport_id = s.id
+      AND g.status = 'Published' AND g.championship_id = ${cid}
     WHERE s.is_active
-    GROUP BY s.id, s.name ORDER BY s.name`);
+    GROUP BY s.id, s.name
+    ORDER BY s.name`);
 }
 
 export async function getAnnouncements(cid: string) {

@@ -4,3 +4,45 @@ body {
   background: #F5F7FB;
   color: #172033;
 }
+
+/* Smooth hover and press effects for all buttons */
+button,
+a[class*="rounded-lg"],
+a[class*="rounded-full"] {
+  transition: transform 150ms ease, box-shadow 150ms ease,
+    background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+button:not(:disabled):hover,
+a[class*="rounded-lg"]:hover,
+a[class*="rounded-full"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(11, 21, 48, 0.18);
+}
+
+button:not(:disabled):active,
+a[class*="rounded-lg"]:active,
+a[class*="rounded-full"]:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Keyboard focus stays visible */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
